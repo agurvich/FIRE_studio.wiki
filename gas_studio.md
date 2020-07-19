@@ -108,7 +108,8 @@ module gas_studio.py contains:
                 volumeWeightedQuantityMap - the volume weighted quantity along the
                     LOS in each pixel.
 --------
- inherited from: ### Studio:
+ ### inherited from: 
+### Studio:
   
     Input:
         snapdir - location that the snapshots live in
