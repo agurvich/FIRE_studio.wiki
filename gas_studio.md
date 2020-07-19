@@ -106,4 +106,30 @@ module gas_studio.py contains:
                 volumeMap - a map of the deposited cell volume along the LOS
                     in each pixel.
                 volumeWeightedQuantityMap - the volume weighted quantity along the
-                    LOS in each pixel.
+                    LOS in each pixel.inherits from: 
+--------
+ ### Studio:
+  
+    Input:
+        snapdir - location that the snapshots live in
+        snapnum - snapshot number
+        cache_file_name - name of hdf5 cache file
+    
+    Methods:
+--------
+ ### Studio.load_SnapshotData:
+  Binds simulation output to self.gas_snapdict and self.star_snapdict.
+
+            Input:
+                None
+            Output:
+                None
+--------
+ ### Studio.print_ImageParams:
+  Prints current image setup to console.
+
+            Input:
+                None
+
+            Output:
+                None 
