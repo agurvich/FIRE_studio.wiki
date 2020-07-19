@@ -1,15 +1,13 @@
 module gas_studio.py contains: 
 
 --------
- ## GasStudio:
-  FIREstudio class for making gas projection images.
+ ### GasStudio:
+ `FIREstudio` class for making gas projection images.
         Can be used for stars, but you will either have to pass smoothing lengths
         in or allow FIREstudio to calculate them itself, which  can take a long time. 
-
-### Methods:
     
 --------
- ## GasStudio.set_ImageParams:
+ ### GasStudio.set_ImageParams:
   
             Input: 
                 use_colorbar=False
@@ -17,7 +15,7 @@ module gas_studio.py contains:
                 cbar_logspace=False,
                 cbar_max=7
 --------
- ## Studio.set_ImageParams:
+ ### Studio.set_ImageParams:
   
             Input:
                 this_setup_id=None - string that identies this image setup in the cache,
@@ -45,7 +43,7 @@ module gas_studio.py contains:
                 sim_name - name of simulation (i.e. m12i_res7100)
                 
 --------
- ## GasStudio.weightAvgAlongLOS:
+ ### GasStudio.weightAvgAlongLOS:
   
             Input:
                 weights
@@ -64,7 +62,7 @@ module gas_studio.py contains:
                 weightMap - 
                 weightWeightedQuantityMap -
 --------
- ## GasStudio.massWeightAlongLOS:
+ ### GasStudio.massWeightAlongLOS:
   Wrapper function for easier API if quantity = None 
             but quantity_name is in the snapdict then it will be read for you.
 
@@ -82,7 +80,7 @@ module gas_studio.py contains:
             Output:
                 massMap
 --------
- ## GasStudio.volumeWeightAlongLOS:
+ ### GasStudio.volumeWeightAlongLOS:
   Wrapper function for easier API if quantity = None 
             but quantity_name is in the snapdict then it will be read for you.
 
@@ -109,29 +107,3 @@ module gas_studio.py contains:
                     in each pixel.
                 volumeWeightedQuantityMap - the volume weighted quantity along the
                     LOS in each pixel.
---------
- ## Studio:
-  
-    Input:
-        snapdir - location that the snapshots live in
-        snapnum - snapshot number
-        cache_file_name - name of hdf5 cache file
-    
-    Methods:
---------
- ## Studio.load_SnapshotData:
-  Binds simulation output to self.gas_snapdict and self.star_snapdict.
-
-            Input:
-                None
-            Output:
-                None
---------
- ## Studio.print_ImageParams:
-  Prints current image setup to console.
-
-            Input:
-                None
-
-            Output:
-                None 

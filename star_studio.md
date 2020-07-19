@@ -1,21 +1,21 @@
 module star_studio.py contains: 
 
 --------
- ## StarStudio:
+ ### StarStudio:
   FIREstudio class for making mock hubble images with 
         attenuation along the line of sight. 
 
         Methods:
     
 --------
- ## StarStudio.set_ImageParams:
+ ### StarStudio.set_ImageParams:
   
             Input: 
                 maxden=.01 -  controls the saturation of the image in a non-obvious way
                 dynrange=100  -  controls the saturation of the image in a non-obvious way
                 color_schem_nasa=True - 
 --------
- ## Studio.set_ImageParams:
+ ### Studio.set_ImageParams:
   
             Input:
                 this_setup_id=None - string that identies this image setup in the cache,
@@ -43,7 +43,7 @@ module star_studio.py contains:
                 sim_name - name of simulation (i.e. m12i_res7100)
                 
 --------
- ## StarStudio.get_mockHubbleImage:
+ ### StarStudio.get_mockHubbleImage:
   
             Input:
                 None
@@ -54,7 +54,7 @@ module star_studio.py contains:
                 out_g
                 out_r
 --------
- ## Studio:
+ ### Studio:
   
     Input:
         snapdir - location that the snapshots live in
@@ -63,7 +63,7 @@ module star_studio.py contains:
     
     Methods:
 --------
- ## Studio.load_SnapshotData:
+ ### Studio.load_SnapshotData:
   Binds simulation output to self.gas_snapdict and self.star_snapdict.
 
             Input:
@@ -71,7 +71,7 @@ module star_studio.py contains:
             Output:
                 None
 --------
- ## Studio.print_ImageParams:
+ ### Studio.print_ImageParams:
   Prints current image setup to console.
 
             Input:
