@@ -5,16 +5,36 @@
         attenuation along the line of sight. 
     
 --------
- ### inherits: 
- ----- 
  ### Studio:
- `FIREstudio` helper class that regularizes image setup, rotation, 
-        caching, etc between GasStudio and StarStudio classes. 
+ `FIREstudio` parent class that regularizes image setup, rotation, 
+        caching, etc between `GasStudio` and `StarStudio` classes. 
     
 --------
  ### Studio.__init__:
  Initializes a cache file to be read from and sets any image parameters
-            that have been passed to init.
+            that have been passed to init. Extra `kwargs` will be passed to `set_ImageParams`.
+            Snapshot dictionaries can be passed to avoid `FIREstudio` using `load_SnapshotData`
+            to open them from disk. They require a minimum number of keys to function.
+
+`GasStudio` requires: 
+```python
+    snapdict['Coordinates'] ## coordinates of the particles
+```
+(and ideally `'SmoothingLengths'`, in the same units as coordinates, but these can be calculated). 
+
+`StarStudio` requires: 
+```python
+gas_snapdict['Coordinates'] ## coordinates of the particles
+gas_snapdict['Metallicity'] ## metallicity (mass fractions) of the particles 
+gas_snapdict['Masses'] ## masses of the particles in 1e10 solar masses
+
+star_snapdict['Coordinates'] ## coordinates of the particles
+star_snapdict['Metallicity'] ## metallicity (mass fractions) of the particles 
+star_snapdict['Masses']
+star_snapdict['AgeGyr'] ## masses of the particles in 1e10 solar masses
+```
+
+(and ideally `'SmoothingLengths'`, in the same units as coordinates for both, but these can be calculated). 
 
             Input:
 
@@ -26,6 +46,9 @@
                     to choose a snapshot.
                 gas_snapdict=None - an open galaxy gas snapshot dictionary 
                 star_snapdict=None - an open galaxy star snapshot dictionary 
+
+                **set_ImageParams_kwargs -- keyword arguments that will be passed to
+                    set_ImageParams
 
             Output:
 
@@ -53,6 +76,46 @@
 
                 None
 --------
+ ### Data_Manipulation.computeFrameBoundaries:
+ Uses current image parameters to calculate the minimum and maximum 
+            x, y, and z limits. 
+
+            Input: 
+                
+                None
+
+            Output:
+
+                None
+
+            Attributes set:
+                self.Xmin, self.Xmax -- 
+                self.Ymin, self.Ymax -- 
+                self.Zmin, self.Zmax -- 
+                self.npix_x, self.npix_y -- 
+                self.Acell -- 
+                
+        
+--------
+ ### Studio.get_HSML:
+ Compute smoothing lengths for particles that don't have them,
+            typically collisionless particles (like stars). 
+
+            Input:
+
+                snapdict_name -- name in the form of `'%s_snapdict'%snapdict_name`
+                    that will be used to compute smoothing lengths for. 
+
+                use_metadata = True -- flag to search cache for result
+                save_meta = True -- flag to cache the result
+                assert_cached = False -- flag to require a cache hit
+                loud = True -- whether cache hits/misses should be announced
+                    to the console.
+                
+            Output:
+
+                smoothing_lengths -- numpy array of estimated smoothing lengths
+--------
  ### StarStudio.set_ImageParams:
  Changes the parameters of the image. If `use_defaults=True` then 
             default values of the parameters will be set. Leave `use_defaults=False`
@@ -76,7 +139,7 @@ starStudio.set_ImageParams(
     dynrange=10,
     figure_label='Hubble')
 --------
- inherits:
+ passes `kwargs` to:
 ### Studio.set_ImageParams:
  Changes the parameters of the image. If `use_defaults=True` then 
             default values of the parameters will be set. Leave `use_defaults=False`
@@ -124,7 +187,9 @@ studio.set_ImageParams(
 ```
 --------
  ### StarStudio.get_mockHubbleImage:
-  
+ Projects starlight and approximates attenuatation along line of sight
+            into SDSS u, g, and r bands. 
+
             Input:
 
                 use_metadata = True -- flag to search cache for result

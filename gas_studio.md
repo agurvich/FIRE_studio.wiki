@@ -6,16 +6,36 @@
         in or allow FIREstudio to calculate them itself, which  can take a long time. 
     
 --------
- ## inherits: 
- ------- 
  ### Studio:
- `FIREstudio` helper class that regularizes image setup, rotation, 
-        caching, etc between GasStudio and StarStudio classes. 
+ `FIREstudio` parent class that regularizes image setup, rotation, 
+        caching, etc between `GasStudio` and `StarStudio` classes. 
     
 --------
  ### Studio.__init__:
  Initializes a cache file to be read from and sets any image parameters
-            that have been passed to init.
+            that have been passed to init. Extra `kwargs` will be passed to `set_ImageParams`.
+            Snapshot dictionaries can be passed to avoid `FIREstudio` using `load_SnapshotData`
+            to open them from disk. They require a minimum number of keys to function.
+
+`GasStudio` requires: 
+```python
+    snapdict['Coordinates'] ## coordinates of the particles
+```
+(and ideally `'SmoothingLengths'`, in the same units as coordinates, but these can be calculated). 
+
+`StarStudio` requires: 
+```python
+gas_snapdict['Coordinates'] ## coordinates of the particles
+gas_snapdict['Metallicity'] ## metallicity (mass fractions) of the particles 
+gas_snapdict['Masses'] ## masses of the particles in 1e10 solar masses
+
+star_snapdict['Coordinates'] ## coordinates of the particles
+star_snapdict['Metallicity'] ## metallicity (mass fractions) of the particles 
+star_snapdict['Masses']
+star_snapdict['AgeGyr'] ## masses of the particles in 1e10 solar masses
+```
+
+(and ideally `'SmoothingLengths'`, in the same units as coordinates for both, but these can be calculated). 
 
             Input:
 
@@ -27,6 +47,9 @@
                     to choose a snapshot.
                 gas_snapdict=None - an open galaxy gas snapshot dictionary 
                 star_snapdict=None - an open galaxy star snapshot dictionary 
+
+                **set_ImageParams_kwargs -- keyword arguments that will be passed to
+                    set_ImageParams
 
             Output:
 
@@ -54,9 +77,49 @@
 
                 None
 --------
+ ### Data_Manipulation.computeFrameBoundaries:
+ Uses current image parameters to calculate the minimum and maximum 
+            x, y, and z limits. 
+
+            Input: 
+                
+                None
+
+            Output:
+
+                None
+
+            Attributes set:
+                self.Xmin, self.Xmax -- 
+                self.Ymin, self.Ymax -- 
+                self.Zmin, self.Zmax -- 
+                self.npix_x, self.npix_y -- 
+                self.Acell -- 
+                
+        
+--------
+ ### Studio.get_HSML:
+ Compute smoothing lengths for particles that don't have them,
+            typically collisionless particles (like stars). 
+
+            Input:
+
+                snapdict_name -- name in the form of `'%s_snapdict'%snapdict_name`
+                    that will be used to compute smoothing lengths for. 
+
+                use_metadata = True -- flag to search cache for result
+                save_meta = True -- flag to cache the result
+                assert_cached = False -- flag to require a cache hit
+                loud = True -- whether cache hits/misses should be announced
+                    to the console.
+                
+            Output:
+
+                smoothing_lengths -- numpy array of estimated smoothing lengths
+--------
  ### GasStudio.set_ImageParams:
- Changes the parameters of the image. If use_defaults=True then 
-            default values of the parameters will be set. Leave use_defaults=False
+ Changes the parameters of the image. If `use_defaults=True` then 
+            default values of the parameters will be set. Leave `use_defaults=False`
             to adjust only the keywords passed. 
 
             Input: 
@@ -81,7 +144,7 @@ gasStudio.set_ImageParams(
     figure_label='t = 13.8 Gyr')
 ```
 --------
- inherits:
+ passes `kwargs` to:
 ### Studio.set_ImageParams:
  Changes the parameters of the image. If `use_defaults=True` then 
             default values of the parameters will be set. Leave `use_defaults=False`
@@ -129,11 +192,26 @@ studio.set_ImageParams(
 ```
 --------
  ### GasStudio.weightAvgAlongLOS:
-  
+ Projects a weighted quantity along the LOS into pixels. Projection is 
+            done with a cubic spline kernel that is renormalized to conserve mass. 
+
+I.e. 
+
+`renorm_i = sum_j ( k(r_ij,h_i))`
+
+where j is a sum over the pixels particle i contributes to.
+
+The maps computed in pixel j are then:
+
+`W[j] = sum_i( k(r_ij,h_i)/renorm_i * weight)`
+`Q[j] = sum_i( k(r_ij,h_i)/renorm_i * weight * quantity) / W[j]`
+
             Input:
 
                 weights --
-                weight_name --
+                weight_name -- 
+                    special weight_names are `Volumes` and `Ones`, which do not 
+                    have to be present in the snapdict to be used as weights.
                 quantities --
                 quantity_name --
                 use_metadata=True --
@@ -200,7 +278,8 @@ studio.set_ImageParams(
                     LOS in each pixel.
 --------
  ### GasStudio.render:
- 
+ Plots a projected image using the stored image parameters.
+
             Input: 
 
                 ax = None -- axis to plot image to, if None will create a new figure
