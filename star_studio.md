@@ -3,118 +3,11 @@
  ### `StarStudio`:
   `FIREstudio` class for making mock hubble images with 
         attenuation along the line of sight. 
-    
---------
- ### `Studio`:
- `FIREstudio` parent class that regularizes image setup, rotation, 
-        caching, etc between `GasStudio` and `StarStudio` classes. 
-    
---------
- ### `Studio.__init__`:
- Initializes a cache file to be read from and sets any image parameters
-            that have been passed to init. Extra `kwargs` will be passed to `set_ImageParams`.
-            Snapshot dictionaries can be passed to avoid `FIREstudio` using `load_SnapshotData`
-            to open them from disk. They require a minimum number of keys to function.
 
-`GasStudio` requires: 
-```python
-    snapdict['Coordinates'] ## coordinates of the particles
-```
-(and ideally `'SmoothingLengths'`, in the same units as coordinates, but these can be calculated). 
-
-`StarStudio` requires: 
-```python
-gas_snapdict['Coordinates'] ## coordinates of the particles
-gas_snapdict['Metallicity'] ## metallicity (mass fractions) of the particles 
-gas_snapdict['Masses'] ## masses of the particles in 1e10 solar masses
-
-star_snapdict['Coordinates'] ## coordinates of the particles
-star_snapdict['Metallicity'] ## metallicity (mass fractions) of the particles 
-star_snapdict['Masses']
-star_snapdict['AgeGyr'] ## masses of the particles in 1e10 solar masses
-```
-
-(and ideally `'SmoothingLengths'`, in the same units as coordinates for both, but these can be calculated). 
-
-            Input:
-
-                datadir - directory to put intermediate and output files 
-                snapnum - snapshot number (feel free to lie if you aren't using
-                    FIRE_studio to open a snapshot, it is needed for cache file name though)
-                cache_file_name=None, ##  the name of the file to save maps to
-                    defaults to proj_maps_%03d.hdf5, changes when you use set_DataParams
-                    to choose a snapshot.
-                gas_snapdict=None - an open galaxy gas snapshot dictionary 
-                star_snapdict=None - an open galaxy star snapshot dictionary 
-
-                **set_ImageParams_kwargs -- keyword arguments that will be passed to
-                    set_ImageParams
-
-            Output:
-
-                None
---------
- ### `Studio.load_SnapshotData`:
- Binds simulation output to self.gas_snapdict and self.star_snapdict.
-
-            Input:
-
-                None
-
-            Output:
-
-                None
---------
- ### `Studio.print_ImageParams`:
-  Prints current image setup to console.
-
-            Input:
-
-                None
-
-            Output:
-
-                None
---------
- ### `Data_Manipulation.computeFrameBoundaries`:
- Uses current image parameters to calculate the minimum and maximum 
-            x, y, and z limits. 
-
-            Input: 
-                
-                None
-
-            Output:
-
-                None
-
-            Attributes set:
-                self.Xmin, self.Xmax -- 
-                self.Ymin, self.Ymax -- 
-                self.Zmin, self.Zmax -- 
-                self.npix_x, self.npix_y -- 
-                self.Acell -- 
-                
-        
---------
- ### `Studio.get_HSML`:
- Compute smoothing lengths for particles that don't have them,
-            typically collisionless particles (like stars). 
-
-            Input:
-
-                snapdict_name -- name in the form of `'%s_snapdict'%snapdict_name`
-                    that will be used to compute smoothing lengths for. 
-
-                use_metadata = True -- flag to search cache for result
-                save_meta = True -- flag to cache the result
-                assert_cached = False -- flag to require a cache hit
-                loud = True -- whether cache hits/misses should be announced
-                    to the console.
-                
-            Output:
-
-                smoothing_lengths -- numpy array of estimated smoothing lengths
+* [`StarStudio.get_mockHubbleImage`](#starstudioget_mockhubbleimage) 
+* [`StarStudio.render`](#starstudiorender) 
+* [`Studio.__init__`](#studio__init__) 
+* [`Studio.set_ImageParams`](#studioset_imageparams)
 --------
  ### `StarStudio.set_ImageParams`:
  Changes the parameters of the image. If `use_defaults=True` then 
@@ -226,3 +119,114 @@ Example usage:
 ```python
 starStudio.render(plt.gca())
 ```
+--------
+ ### `Studio`:
+ `FIREstudio` parent class that regularizes image setup, rotation, 
+        caching, etc between `GasStudio` and `StarStudio` classes. 
+    
+--------
+ ### `Studio.__init__`:
+ Initializes a cache file to be read from and sets any image parameters
+            that have been passed to init. Extra `kwargs` will be passed to `set_ImageParams`.
+            Snapshot dictionaries can be passed to avoid `FIREstudio` using `load_SnapshotData`
+            to open them from disk. They require a minimum number of keys to function.
+
+`GasStudio` requires: 
+```python
+    snapdict['Coordinates'] ## coordinates of the particles
+```
+(and ideally `'SmoothingLengths'`, in the same units as coordinates, but these can be calculated). 
+
+`StarStudio` requires: 
+```python
+gas_snapdict['Coordinates'] ## coordinates of the particles
+gas_snapdict['Metallicity'] ## metallicity (mass fractions) of the particles 
+gas_snapdict['Masses'] ## masses of the particles in 1e10 solar masses
+
+star_snapdict['Coordinates'] ## coordinates of the particles
+star_snapdict['Metallicity'] ## metallicity (mass fractions) of the particles 
+star_snapdict['Masses']
+star_snapdict['AgeGyr'] ## masses of the particles in 1e10 solar masses
+```
+
+(and ideally `'SmoothingLengths'`, in the same units as coordinates for both, but these can be calculated). 
+
+            Input:
+
+                datadir - directory to put intermediate and output files 
+                snapnum - snapshot number (feel free to lie if you aren't using
+                    FIRE_studio to open a snapshot, it is needed for cache file name though)
+                cache_file_name=None, ##  the name of the file to save maps to
+                    defaults to proj_maps_%03d.hdf5, changes when you use set_DataParams
+                    to choose a snapshot.
+                gas_snapdict=None - an open galaxy gas snapshot dictionary 
+                star_snapdict=None - an open galaxy star snapshot dictionary 
+
+                **set_ImageParams_kwargs -- keyword arguments that will be passed to
+                    set_ImageParams
+
+            Output:
+
+                None
+--------
+ ### `Studio.load_SnapshotData`:
+ Binds simulation output to self.gas_snapdict and self.star_snapdict.
+
+            Input:
+
+                None
+
+            Output:
+
+                None
+--------
+ ### `Studio.print_ImageParams`:
+  Prints current image setup to console.
+
+            Input:
+
+                None
+
+            Output:
+
+                None
+--------
+ ### `Studio.computeFrameBoundaries`:
+ Uses current image parameters to calculate the minimum and maximum 
+            x, y, and z limits. 
+
+            Input: 
+                
+                None
+
+            Output:
+
+                None
+
+            Attributes set:
+                self.Xmin, self.Xmax -- 
+                self.Ymin, self.Ymax -- 
+                self.Zmin, self.Zmax -- 
+                self.npix_x, self.npix_y -- 
+                self.Acell -- 
+                
+        
+--------
+ ### `Studio.get_HSML`:
+ Compute smoothing lengths for particles that don't have them,
+            typically collisionless particles (like stars). 
+
+            Input:
+
+                snapdict_name -- name in the form of `'%s_snapdict'%snapdict_name`
+                    that will be used to compute smoothing lengths for. 
+
+                use_metadata = True -- flag to search cache for result
+                save_meta = True -- flag to cache the result
+                assert_cached = False -- flag to require a cache hit
+                loud = True -- whether cache hits/misses should be announced
+                    to the console.
+                
+            Output:
+
+                smoothing_lengths -- numpy array of estimated smoothing lengths
