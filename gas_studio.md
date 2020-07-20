@@ -1,17 +1,20 @@
 
 --------
- ### GasStudio:
+ ### `GasStudio`:
  `FIREstudio` class for making gas projection images.
         Can be used for stars, but you will either have to pass smoothing lengths
         in or allow FIREstudio to calculate them itself, which  can take a long time. 
+
+important methods include: [`Studio.__init__`](###Studio.__init__) 
+
     
 --------
- ### Studio:
+ ### `Studio`:
  `FIREstudio` parent class that regularizes image setup, rotation, 
         caching, etc between `GasStudio` and `StarStudio` classes. 
     
 --------
- ### Studio.__init__:
+ ### `Studio.__init__`:
  Initializes a cache file to be read from and sets any image parameters
             that have been passed to init. Extra `kwargs` will be passed to `set_ImageParams`.
             Snapshot dictionaries can be passed to avoid `FIREstudio` using `load_SnapshotData`
@@ -55,7 +58,7 @@ star_snapdict['AgeGyr'] ## masses of the particles in 1e10 solar masses
 
                 None
 --------
- ### Studio.load_SnapshotData:
+ ### `Studio.load_SnapshotData`:
  Binds simulation output to self.gas_snapdict and self.star_snapdict.
 
             Input:
@@ -66,7 +69,7 @@ star_snapdict['AgeGyr'] ## masses of the particles in 1e10 solar masses
 
                 None
 --------
- ### Studio.print_ImageParams:
+ ### `Studio.print_ImageParams`:
   Prints current image setup to console.
 
             Input:
@@ -77,7 +80,7 @@ star_snapdict['AgeGyr'] ## masses of the particles in 1e10 solar masses
 
                 None
 --------
- ### Data_Manipulation.computeFrameBoundaries:
+ ### `Data_Manipulation.computeFrameBoundaries`:
  Uses current image parameters to calculate the minimum and maximum 
             x, y, and z limits. 
 
@@ -98,7 +101,7 @@ star_snapdict['AgeGyr'] ## masses of the particles in 1e10 solar masses
                 
         
 --------
- ### Studio.get_HSML:
+ ### `Studio.get_HSML`:
  Compute smoothing lengths for particles that don't have them,
             typically collisionless particles (like stars). 
 
@@ -117,7 +120,7 @@ star_snapdict['AgeGyr'] ## masses of the particles in 1e10 solar masses
 
                 smoothing_lengths -- numpy array of estimated smoothing lengths
 --------
- ### GasStudio.set_ImageParams:
+ ### `GasStudio.set_ImageParams`:
  Changes the parameters of the image. If `use_defaults=True` then 
             default values of the parameters will be set. Leave `use_defaults=False`
             to adjust only the keywords passed. 
@@ -145,7 +148,7 @@ gasStudio.set_ImageParams(
 ```
 --------
  passes `kwargs` to:
-### Studio.set_ImageParams:
+### `Studio.set_ImageParams`:
  Changes the parameters of the image. If `use_defaults=True` then 
             default values of the parameters will be set. Leave `use_defaults=False`
             to adjust only the keywords passed. 
@@ -191,7 +194,7 @@ studio.set_ImageParams(
     figure_label='high redshift')
 ```
 --------
- ### GasStudio.weightAvgAlongLOS:
+ ### `GasStudio.weightAvgAlongLOS`:
  Projects a weighted quantity along the LOS into pixels. Projection is 
             done with a cubic spline kernel that is renormalized to conserve mass. 
 
@@ -227,7 +230,7 @@ The maps computed in pixel j are then:
                 weightMap -- 
                 weightWeightedQuantityMap --
 --------
- ### GasStudio.massWeightAlongLOS:
+ ### `GasStudio.massWeightAlongLOS`:
   Wrapper function for easier API if quantity = None 
             but quantity_name is in the snapdict then it will be read for you.
 
@@ -249,7 +252,7 @@ The maps computed in pixel j are then:
                 massWeightedQuantityMap -- the mass weighted quantity along the
                     LOS in each pixel.
 --------
- ### GasStudio.volumeWeightAlongLOS:
+ ### `GasStudio.volumeWeightAlongLOS`:
  Wrapper function for easier API if quantity = None 
             but quantity_name is in the snapdict then it will be read for you.
 
@@ -277,7 +280,7 @@ The maps computed in pixel j are then:
                 volumeWeightedQuantityMap -- the volume weighted quantity along the
                     LOS in each pixel.
 --------
- ### GasStudio.render:
+ ### `GasStudio.render`:
  Plots a projected image using the stored image parameters.
 
             Input: 

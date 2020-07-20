@@ -1,16 +1,16 @@
 
 --------
- ### StarStudio:
+ ### `StarStudio`:
   `FIREstudio` class for making mock hubble images with 
         attenuation along the line of sight. 
     
 --------
- ### Studio:
+ ### `Studio`:
  `FIREstudio` parent class that regularizes image setup, rotation, 
         caching, etc between `GasStudio` and `StarStudio` classes. 
     
 --------
- ### Studio.__init__:
+ ### `Studio.__init__`:
  Initializes a cache file to be read from and sets any image parameters
             that have been passed to init. Extra `kwargs` will be passed to `set_ImageParams`.
             Snapshot dictionaries can be passed to avoid `FIREstudio` using `load_SnapshotData`
@@ -54,7 +54,7 @@ star_snapdict['AgeGyr'] ## masses of the particles in 1e10 solar masses
 
                 None
 --------
- ### Studio.load_SnapshotData:
+ ### `Studio.load_SnapshotData`:
  Binds simulation output to self.gas_snapdict and self.star_snapdict.
 
             Input:
@@ -65,7 +65,7 @@ star_snapdict['AgeGyr'] ## masses of the particles in 1e10 solar masses
 
                 None
 --------
- ### Studio.print_ImageParams:
+ ### `Studio.print_ImageParams`:
   Prints current image setup to console.
 
             Input:
@@ -76,7 +76,7 @@ star_snapdict['AgeGyr'] ## masses of the particles in 1e10 solar masses
 
                 None
 --------
- ### Data_Manipulation.computeFrameBoundaries:
+ ### `Data_Manipulation.computeFrameBoundaries`:
  Uses current image parameters to calculate the minimum and maximum 
             x, y, and z limits. 
 
@@ -97,7 +97,7 @@ star_snapdict['AgeGyr'] ## masses of the particles in 1e10 solar masses
                 
         
 --------
- ### Studio.get_HSML:
+ ### `Studio.get_HSML`:
  Compute smoothing lengths for particles that don't have them,
             typically collisionless particles (like stars). 
 
@@ -116,7 +116,7 @@ star_snapdict['AgeGyr'] ## masses of the particles in 1e10 solar masses
 
                 smoothing_lengths -- numpy array of estimated smoothing lengths
 --------
- ### StarStudio.set_ImageParams:
+ ### `StarStudio.set_ImageParams`:
  Changes the parameters of the image. If `use_defaults=True` then 
             default values of the parameters will be set. Leave `use_defaults=False`
             to adjust only the keywords passed. 
@@ -138,9 +138,10 @@ starStudio.set_ImageParams(
     maxden=0.1,
     dynrange=10,
     figure_label='Hubble')
+```
 --------
  passes `kwargs` to:
-### Studio.set_ImageParams:
+### `Studio.set_ImageParams`:
  Changes the parameters of the image. If `use_defaults=True` then 
             default values of the parameters will be set. Leave `use_defaults=False`
             to adjust only the keywords passed. 
@@ -186,7 +187,7 @@ studio.set_ImageParams(
     figure_label='high redshift')
 ```
 --------
- ### StarStudio.get_mockHubbleImage:
+ ### `StarStudio.get_mockHubbleImage`:
  Projects starlight and approximates attenuatation along line of sight
             into SDSS u, g, and r bands. 
 
@@ -208,7 +209,7 @@ studio.set_ImageParams(
                 out_r -- total attenuated luminosity along LOS in pixel
                     in r band, in unknown units
 --------
- ### StarStudio.render:
+ ### `StarStudio.render`:
  Plots a mock hubble image, along with any annotations/scale bars,
             using the stored image parameters.
 
