@@ -260,14 +260,21 @@ star_snapdict['AgeGyr'] ## masses of the particles in 1e10 solar masses
 
             Input:
 
-                datadir - directory to put intermediate and output files 
-                snapnum - snapshot number (feel free to lie if you aren't using
+                datadir -- directory to put intermediate and output files 
+                snapnum -- snapshot number (feel free to lie if you aren't using
                     FIRE_studio to open a snapshot, it is needed for cache file name though)
-                cache_file_name=None, ##  the name of the file to save maps to
+                sim_name -- name of the simulation, i.e. m12i_res7100. prepends the cache_file_name
+                    if the sim_name isn't already in the path to disambiguate caches.  
+                cache_file_name = None -- the name of the file to save maps to
                     defaults to proj_maps_%03d.hdf5, changes when you use set_DataParams
                     to choose a snapshot.
-                gas_snapdict=None - an open galaxy gas snapshot dictionary 
-                star_snapdict=None - an open galaxy star snapshot dictionary 
+
+                gas_snapdict = None -- an open galaxy gas snapshot dictionary, opens from snapdir/snapnum if None
+                    (must then also provide snapdir)
+                star_snapdict = None -- an open galaxy star snapshot dictionary, opens from snapdir/snapnum if None 
+                    (must then also provide snapdir)
+                galaxy_kwargs = None -- dictionary that contains kwargs that should be passed to the opened
+                    abg_python.galaxy.Galaxy instance that is used to load snapshot data from disk. 
 
                 **set_ImageParams_kwargs -- keyword arguments that will be passed to
                     set_ImageParams
@@ -281,11 +288,16 @@ star_snapdict['AgeGyr'] ## masses of the particles in 1e10 solar masses
 
             Input:
 
-                None
+                use_saved_subsnapshots = False -- save/load subsnapshots, uncompressed copies of the snapshot
+                    oriented on the main disk with particles within the virial radius. This can 
+                    take up lots of disk space. 
+                del_galaxy = True -- whether the abg_python.galaxy.Galaxy object should be deleted after 
+                    being used to get the snapshot dictionaries.
 
             Output:
 
-                None
+                None/abg_python.galaxy.Galaxy object -- if del_galaxy == False then returns the galaxy object, 
+                    otherwise returns None. 
 --------
  ### `Studio.print_ImageParams`:
   Prints current image setup to console.
