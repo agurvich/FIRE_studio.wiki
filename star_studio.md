@@ -1,9 +1,57 @@
 
 --------
  ### StarStudio:
-  FIREstudio class for making mock hubble images with 
+  `FIREstudio` class for making mock hubble images with 
         attenuation along the line of sight. 
     
+--------
+ ### inherits: 
+ ----- 
+ ### Studio:
+ `FIREstudio` helper class that regularizes image setup, rotation, 
+        caching, etc between GasStudio and StarStudio classes. 
+    
+--------
+ ### Studio.__init__:
+ Initializes a cache file to be read from and sets any image parameters
+            that have been passed to init.
+
+            Input:
+
+                datadir - directory to put intermediate and output files 
+                snapnum - snapshot number (feel free to lie if you aren't using
+                    FIRE_studio to open a snapshot, it is needed for cache file name though)
+                cache_file_name=None, ##  the name of the file to save maps to
+                    defaults to proj_maps_%03d.hdf5, changes when you use set_DataParams
+                    to choose a snapshot.
+                gas_snapdict=None - an open galaxy gas snapshot dictionary 
+                star_snapdict=None - an open galaxy star snapshot dictionary 
+
+            Output:
+
+                None
+--------
+ ### Studio.load_SnapshotData:
+ Binds simulation output to self.gas_snapdict and self.star_snapdict.
+
+            Input:
+
+                None
+
+            Output:
+
+                None
+--------
+ ### Studio.print_ImageParams:
+  Prints current image setup to console.
+
+            Input:
+
+                None
+
+            Output:
+
+                None
 --------
  ### StarStudio.set_ImageParams:
  Changes the parameters of the image. If `use_defaults=True` then 
@@ -11,11 +59,14 @@
             to adjust only the keywords passed. 
 
             Input: 
-                maxden=.01 -  controls the saturation of the image in a non-obvious way
-                dynrange=100  -  controls the saturation of the image in a non-obvious way
-                color_schem_nasa=True - 
+
+                maxden = 0.01 --  controls the saturation of the image in a non-obvious way
+                dynrange = 100  --  controls the saturation of the image in a non-obvious way
+                color_schem_nasa = True -- 
+                loud -- 
             
             Output: 
+
                 None
 
 Example usage:
@@ -25,18 +76,21 @@ starStudio.set_ImageParams(
     dynrange=10,
     figure_label='Hubble')
 --------
- ### Studio.set_ImageParams:
+ inherits:
+### Studio.set_ImageParams:
  Changes the parameters of the image. If `use_defaults=True` then 
             default values of the parameters will be set. Leave `use_defaults=False`
             to adjust only the keywords passed. 
 
             Input:
+
                 this_setup_id = None -- string that identies this image setup in the cache,
                     use this to differentiate between things that might otherwise
                     be overwritten.
                 use_defaults = False -- flag to overwrite any kwargs that *aren't* passed in
                     this call to their default value. 
                 edgeon = False -- currently not implemented
+                loud = True -- 
 
                 frame_half_width = 15 --  half-width of image in x direction
                 frame_depth = 15 -- z-depth of image (thickness is 2*frame_depth)
@@ -57,6 +111,7 @@ starStudio.set_ImageParams(
                 sim_name - name of simulation (i.e. m12i_res7100)
 
             Output:
+
                 None
 
 Example usage:
@@ -71,51 +126,37 @@ studio.set_ImageParams(
  ### StarStudio.get_mockHubbleImage:
   
             Input:
-                None
+
+                use_metadata = True -- flag to search cache for result
+                save_meta = True -- flag to cache the result
+                assert_cached = False -- flag to require a cache hit
+                loud = True -- whether cache hits/misses should be announced
+                    to the console.
 
             Output:
-                gas_out
-                out_u
-                out_g
-                out_r
+
+                gas_out -- total mass along LOS in pixel, in unknown units
+                out_u -- total attenuated luminosity along LOS in pixel
+                    in u band, in unknown units
+                out_g -- total attenuated luminosity along LOS in pixel
+                    in g band, in unknown units
+                out_r -- total attenuated luminosity along LOS in pixel
+                    in r band, in unknown units
 --------
  ### StarStudio.render:
- 
+ Plots a mock hubble image, along with any annotations/scale bars,
+            using the stored image parameters.
+
             Input: 
 
+                ax = None -- axis to plot image to, if None will create a new figure
+
             Output:
-                final_image -- 
+
+                ax -- the axis the image was plotted to
+                final_image -- 2x2x3 RGB pixel array
 
 Example usage:
 ```python
-starStudio.render(
-
-    )
+starStudio.render(plt.gca())
 ```
---------
- ## inherited from: 
- ------- 
- ### Studio:
-  
-    Input:
-        snapdir - location that the snapshots live in
-        snapnum - snapshot number
-        cache_file_name - name of hdf5 cache file
-    
---------
- ### Studio.load_SnapshotData:
- Binds simulation output to self.gas_snapdict and self.star_snapdict.
-
-            Input:
-                None
-            Output:
-                None
---------
- ### Studio.print_ImageParams:
-  Prints current image setup to console.
-
-            Input:
-                None
-
-            Output:
-                None
