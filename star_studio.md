@@ -50,7 +50,7 @@ starStudio.set_ImageParams(
                 loud = True -- 
 
                 frame_half_width = 15 --  half-width of image in x direction
-                frame_depth = 15 -- z-depth of image (thickness is 2*frame_depth)
+                frame_half_thickness = 15 -- half-thickness of image in z direction
                 frame_center = None -- center of frame in data space
 
                 theta = 0,phi = 0,psi = 0 -- euler rotation angles in degrees
@@ -58,7 +58,10 @@ starStudio.set_ImageParams(
                 aspect_ratio = 1 -- shape of image, y/x TODO figure out if this is necessary to pass?
                 pixels = 1200 -- pixels in x direction, resolution of image
                 figure_label = '' -- string to be put in upper right corner
+
                 scale_bar = True -- flag to plot length scale bar in lower left corner
+                scale_line_length = 5 -- length of the scale bar in kpc
+
                 noaxis = True -- turns off axis ticks
                 savefig = None -- save the image as a png if passed a string
                 fontsize = 12 
@@ -145,8 +148,8 @@ gas_snapdict['Masses'] ## masses of the particles in 1e10 solar masses
 
 star_snapdict['Coordinates'] ## coordinates of the particles
 star_snapdict['Metallicity'] ## metallicity (mass fractions) of the particles 
-star_snapdict['Masses']
-star_snapdict['AgeGyr'] ## masses of the particles in 1e10 solar masses
+star_snapdict['Masses'] ## masses of the particles in 1e10 solar masses
+star_snapdict['AgeGyr'] ## age of particles in Gyr
 ```
 
 (and ideally `'SmoothingLengths'`, in the same units as coordinates for both, but these can be calculated). 
