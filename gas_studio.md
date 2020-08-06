@@ -52,7 +52,6 @@ gasStudio.set_ImageParams(
                     be overwritten.
                 use_defaults = False -- flag to overwrite any kwargs that *aren't* passed in
                     this call to their default value. 
-                edgeon = False -- currently not implemented
                 loud = True -- 
 
                 frame_half_width = 15 --  half-width of image in x direction
