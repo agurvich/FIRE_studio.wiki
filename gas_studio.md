@@ -191,6 +191,8 @@ The maps computed in pixel j are then:
                 quantity_adjustment_function = None --
                 use_colorbar = False --
                 cmap = 'viridis' -- what colormap to use
+                quick = False -- flag to use a simple 2d histogram (for comparison or
+                    for quick iteration as the user defines the image parameters)
 
             Output:
 
@@ -277,6 +279,7 @@ star_snapdict['AgeGyr'] ## age of particles in Gyr
                     (must then also provide snapdir)
                 galaxy_kwargs = None -- dictionary that contains kwargs that should be passed to the opened
                     abg_python.galaxy.Galaxy instance that is used to load snapshot data from disk. 
+                master_loud = True -- flag for turning off *all* print statements
 
                 **set_ImageParams_kwargs -- keyword arguments that will be passed to
                     set_ImageParams

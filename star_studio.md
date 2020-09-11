@@ -99,6 +99,22 @@ studio.set_ImageParams(
                 loud = True -- whether cache hits/misses should be announced
                     to the console.
 
+                lums = None -- manual input for luminosities
+                nu_effs = None -- manual input for effective frequency of input luminosity band
+
+                BAND_IDS = None -- index for luminosity band to project.
+                    lambda_eff=np.array([
+                        ## Bolometric (?)
+                                1.e-5,  
+                        ## SDSS u       g       r      i      z
+                                3551. , 4686. , 6165., 7481., 8931.,
+                        ##      U       B       V      R
+                                3600. , 4400. , 5556., 6940., 
+                        ##      I      J       H       K
+                                8700., 12150., 16540., 21790.])
+
+                    BAND_IDS[i] is ignored if nu_effs[i] is not None
+
             Output:
 
                 gas_out -- total mass along LOS in pixel, in unknown units
@@ -227,6 +243,7 @@ star_snapdict['AgeGyr'] ## age of particles in Gyr
                     (must then also provide snapdir)
                 galaxy_kwargs = None -- dictionary that contains kwargs that should be passed to the opened
                     abg_python.galaxy.Galaxy instance that is used to load snapshot data from disk. 
+                master_loud = True -- flag for turning off *all* print statements
 
                 **set_ImageParams_kwargs -- keyword arguments that will be passed to
                     set_ImageParams
