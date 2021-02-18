@@ -63,6 +63,7 @@ gasStudio.set_ImageParams(
                 aspect_ratio = 1 -- shape of image, y/x TODO figure out if this is necessary to pass?
                 pixels = 1200 -- pixels in x direction, resolution of image
                 figure_label = '' -- string to be put in upper right corner
+                'figure_label_side' = 'right' --  corner to put label in
 
                 scale_bar = True -- flag to plot length scale bar in lower left corner
                 scale_line_length = 5 -- length of the scale bar in kpc
@@ -253,14 +254,14 @@ gasStudio.render(
 gas_snapdict['Coordinates'] ## coordinates of the particles
 gas_snapdict['Metallicity'] ## metallicity (mass fractions) of the particles 
 gas_snapdict['Masses'] ## masses of the particles in 1e10 solar masses
+gas_snapdict['Temperature'] ## temperature of the gas in K
 
 star_snapdict['Coordinates'] ## coordinates of the particles
 star_snapdict['Metallicity'] ## metallicity (mass fractions) of the particles 
 star_snapdict['Masses'] ## masses of the particles in 1e10 solar masses
 star_snapdict['AgeGyr'] ## age of particles in Gyr
 ```
-
-(and ideally `'SmoothingLengths'`, in the same units as coordinates for both, but these can be calculated). 
+(and ideally `'SmoothingLengths'` for both, in the same units as coordinates for both, but these can be calculated). 
 
             Input:
 
