@@ -16,10 +16,15 @@
 
             Input: 
 
-                maxden = 0.01 --  controls the saturation of the image in a non-obvious way
-                dynrange = 100  --  controls the saturation of the image in a non-obvious way
-                color_schem_nasa = True -- 
-                loud -- 
+                maxden = None --  controls the saturation of the image,
+                    sets the upper limit of the "colorbar," defaults to 
+                    the 99 %'ile of the image surface brightness
+                dynrange = None  --  controls the saturation of the image,
+                    sets the lower limit of the "colorbar" with respect to maxden,
+                    defaults to the dynamic range between maxden and the 10th %'ile
+                    of the image surface brightness
+                color_scheme_nasa = True -- flag for switching between Hubble vs. SDSS images
+                loud = True -- flagwhether print statements should show up on console.
             
             Output: 
 
@@ -46,7 +51,6 @@ starStudio.set_ImageParams(
                     be overwritten.
                 use_defaults = False -- flag to overwrite any kwargs that *aren't* passed in
                     this call to their default value. 
-                edgeon = False -- currently not implemented
                 loud = True -- 
 
                 frame_half_width = 15 --  half-width of image in x direction
@@ -58,6 +62,7 @@ starStudio.set_ImageParams(
                 aspect_ratio = 1 -- shape of image, y/x TODO figure out if this is necessary to pass?
                 pixels = 1200 -- pixels in x direction, resolution of image
                 figure_label = '' -- string to be put in upper right corner
+                'figure_label_side' = 'right' --  corner to put label in
 
                 scale_bar = True -- flag to plot length scale bar in lower left corner
                 scale_line_length = 5 -- length of the scale bar in kpc
@@ -95,15 +100,31 @@ studio.set_ImageParams(
                 loud = True -- whether cache hits/misses should be announced
                     to the console.
 
+                lums = None -- manual input for luminosities
+                nu_effs = None -- manual input for effective frequency of input luminosity band
+
+                BAND_IDS = None -- index for luminosity band to project.
+                    lambda_eff=np.array([
+                        ## Bolometric (?)
+                                1.e-5,  
+                        ## SDSS u       g       r      i      z
+                                3551. , 4686. , 6165., 7481., 8931.,
+                        ##      U       B       V      R
+                                3600. , 4400. , 5556., 6940., 
+                        ##      I      J       H       K
+                                8700., 12150., 16540., 21790.])
+
+                    BAND_IDS[i] is ignored if nu_effs[i] is not None
+
             Output:
 
-                gas_out -- total mass along LOS in pixel, in unknown units
+                gas_out -- total mass along LOS in pixel, in msun/kpc^2
                 out_u -- total attenuated luminosity along LOS in pixel
-                    in u band, in unknown units
+                    in u band, in Lsun/kpc^2
                 out_g -- total attenuated luminosity along LOS in pixel
-                    in g band, in unknown units
+                    in g band, in Lsun/kpc^2
                 out_r -- total attenuated luminosity along LOS in pixel
-                    in r band, in unknown units
+                    in r band, in Lsun/kpc^2
 --------
  ### `StarStudio.render`:
  Plots a mock hubble image, along with any annotations/scale bars,
@@ -112,6 +133,8 @@ studio.set_ImageParams(
             Input: 
 
                 ax = None -- axis to plot image to, if None will create a new figure
+                quick = False -- flag to use a simple 2d histogram (for comparison or
+                    for quick iteration as the user defines the image parameters)
 
             Output:
 
@@ -121,6 +144,60 @@ studio.set_ImageParams(
 Example usage:
 ```python
 starStudio.render(plt.gca())
+```
+--------
+ ### `StarStudio.predictParameters`:
+  Guesses what the "best" values for maxden and dynrange are from
+            the distribution of surface brightnesses in the current image. 
+            Looks for the left_percentile and right_percentile and returns
+            right_percentile and the distance between it and left_percentile
+            (in log space). 
+            
+            Input:
+
+                left_percentile = 0.1 -- lower bound on image surface brightness percentile
+                right_percentile = 0.99 --  upper bound on image surface brightness percentile
+                ax = None -- optionally plots distribution of surface brightnesses
+                    (in some units...) with overlay of percentiles and such.
+                quick = False -- flag to use a simple 2d histogram (for comparison or
+                    for quick iteration as the user defines the image parameters)
+            
+            Output:
+                
+                maxden -- maximum surface brightness of the image
+                dynrange -- distance between maximum and minimum surface brightness
+                     in log space. 
+
+--------
+ ### `StarStudio.plotParameterGrid`:
+  Plots a grid of images that steps in maxden and dynrange to help the user decide
+            what values to use, based on their aesthetic preference. Step is applied
+            multiplicatively. 
+
+            Input:
+
+                dynrange_init = 100 -- initial value in top left corner of grid
+                maxden_init = 1e-2 -- initial value in top left corner of grid
+                dynrange_step = None -- step between grid thumbnails, defaults to sqrt(10)
+                maxden_step = None -- step between grid thumbnails, defaults to sqrt(10)
+                nsteps = 4 -- number of steps in (square) thumbnail grid
+                loud = False -- flag for set_ImageParams
+                **kwargs -- kwargs passed to set_ImageParams
+            
+            Ouput:
+                
+                fig - the matplotlib figure drawn to
+                axs - the matplotlib axes in the grid
+
+Example usage:
+```python
+starStudio.plotParameterGrid(
+    dynrange_init=1e3,
+    maxden_init=1,
+    dynrange_step=.1,
+    maxden_step=.1,
+    nsteps=2,
+    use_colorscheme_nasa=False)
 ```
 --------
  ### `Studio`:
@@ -145,14 +222,14 @@ starStudio.render(plt.gca())
 gas_snapdict['Coordinates'] ## coordinates of the particles
 gas_snapdict['Metallicity'] ## metallicity (mass fractions) of the particles 
 gas_snapdict['Masses'] ## masses of the particles in 1e10 solar masses
+gas_snapdict['Temperature'] ## temperature of the gas in K
 
 star_snapdict['Coordinates'] ## coordinates of the particles
 star_snapdict['Metallicity'] ## metallicity (mass fractions) of the particles 
 star_snapdict['Masses'] ## masses of the particles in 1e10 solar masses
 star_snapdict['AgeGyr'] ## age of particles in Gyr
 ```
-
-(and ideally `'SmoothingLengths'`, in the same units as coordinates for both, but these can be calculated). 
+(and ideally `'SmoothingLengths'` for both, in the same units as coordinates for both, but these can be calculated). 
 
             Input:
 
@@ -171,6 +248,7 @@ star_snapdict['AgeGyr'] ## age of particles in Gyr
                     (must then also provide snapdir)
                 galaxy_kwargs = None -- dictionary that contains kwargs that should be passed to the opened
                     abg_python.galaxy.Galaxy instance that is used to load snapshot data from disk. 
+                master_loud = True -- flag for turning off *all* print statements
 
                 **set_ImageParams_kwargs -- keyword arguments that will be passed to
                     set_ImageParams

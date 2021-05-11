@@ -52,7 +52,6 @@ gasStudio.set_ImageParams(
                     be overwritten.
                 use_defaults = False -- flag to overwrite any kwargs that *aren't* passed in
                     this call to their default value. 
-                edgeon = False -- currently not implemented
                 loud = True -- 
 
                 frame_half_width = 15 --  half-width of image in x direction
@@ -64,6 +63,7 @@ gasStudio.set_ImageParams(
                 aspect_ratio = 1 -- shape of image, y/x TODO figure out if this is necessary to pass?
                 pixels = 1200 -- pixels in x direction, resolution of image
                 figure_label = '' -- string to be put in upper right corner
+                'figure_label_side' = 'right' --  corner to put label in
 
                 scale_bar = True -- flag to plot length scale bar in lower left corner
                 scale_line_length = 5 -- length of the scale bar in kpc
@@ -192,6 +192,8 @@ The maps computed in pixel j are then:
                 quantity_adjustment_function = None --
                 use_colorbar = False --
                 cmap = 'viridis' -- what colormap to use
+                quick = False -- flag to use a simple 2d histogram (for comparison or
+                    for quick iteration as the user defines the image parameters)
 
             Output:
 
@@ -252,14 +254,14 @@ gasStudio.render(
 gas_snapdict['Coordinates'] ## coordinates of the particles
 gas_snapdict['Metallicity'] ## metallicity (mass fractions) of the particles 
 gas_snapdict['Masses'] ## masses of the particles in 1e10 solar masses
+gas_snapdict['Temperature'] ## temperature of the gas in K
 
 star_snapdict['Coordinates'] ## coordinates of the particles
 star_snapdict['Metallicity'] ## metallicity (mass fractions) of the particles 
 star_snapdict['Masses'] ## masses of the particles in 1e10 solar masses
 star_snapdict['AgeGyr'] ## age of particles in Gyr
 ```
-
-(and ideally `'SmoothingLengths'`, in the same units as coordinates for both, but these can be calculated). 
+(and ideally `'SmoothingLengths'` for both, in the same units as coordinates for both, but these can be calculated). 
 
             Input:
 
@@ -278,6 +280,7 @@ star_snapdict['AgeGyr'] ## age of particles in Gyr
                     (must then also provide snapdir)
                 galaxy_kwargs = None -- dictionary that contains kwargs that should be passed to the opened
                     abg_python.galaxy.Galaxy instance that is used to load snapshot data from disk. 
+                master_loud = True -- flag for turning off *all* print statements
 
                 **set_ImageParams_kwargs -- keyword arguments that will be passed to
                     set_ImageParams
